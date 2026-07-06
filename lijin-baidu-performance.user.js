@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         四海绩效
 // @namespace    https://sihai.baidu.com/
-// @version      1.0.2
+// @version      1.0.3
 // @description  自动计算并显示本月和上月绩效
 // @author       lijin
 // @match        https://sihai.baidu.com/user-data-center
@@ -67,6 +67,16 @@
         const month = String(date.getMonth() + 1).padStart(2, '0');
         const day = String(date.getDate()).padStart(2, '0');
         return `${year}-${month}-${day}`;
+    }
+
+    function parseSignHours(signHours) {
+        if (!signHours) return 0;
+        const hourMatch = signHours.match(/(\d+)小时/);
+        const minuteMatch = signHours.match(/(\d+)分/);
+        let hours = 0;
+        if (hourMatch) hours += parseFloat(hourMatch[1]);
+        if (minuteMatch) hours += parseFloat(minuteMatch[1]) / 60;
+        return hours;
     }
 
     function fetchCheckData() {
@@ -167,7 +177,18 @@
         if (signData.data) {
             signData.data.forEach(item => {
                 if (item.sign_in_time && item.sign_out_time) {
-                    signCompleteCount++;
+                    const hours = parseSignHours(item.sign_hours);
+                    if (hours > 8) {
+                        signCompleteCount += 1;
+                    } else if (hours > 5) {
+                        signCompleteCount += 0.5;
+                    } else if (hours > 3) {
+                        signCompleteCount += 0.375;
+                    } else if (hours > 2) {
+                        signCompleteCount += 0.25;
+                    } else if (hours > 1) {
+                        signCompleteCount += 0.125;
+                    }
                 }
             });
         }
@@ -188,9 +209,9 @@
         const result = prefSum - signCompleteCount + signBonus;
         console.log('========== 本月绩效计算 ==========');
         console.log(`prefSum = ${prefSum.toFixed(5)} (${prefMonthArray.length}条记录)`);
-        console.log(`signCompleteCount = ${signCompleteCount} (签到签退都完整的记录数)`);
+        console.log(`signCompleteCount = ${signCompleteCount.toFixed(5)} (按sign_hours折算后的完整签到数)`);
         console.log(`signBonus = ${signBonus} (pref第一条日期: ${firstDateStr} 之后的完整签到数)`);
-        console.log(`本月绩效 = ${prefSum.toFixed(5)} - ${signCompleteCount} + ${signBonus} = ${result.toFixed(5)}`);
+        console.log(`本月绩效 = ${prefSum.toFixed(5)} - ${signCompleteCount.toFixed(5)} + ${signBonus} = ${result.toFixed(5)}`);
         console.log('==================================');
 
         return result;
@@ -417,7 +438,7 @@
 
     const UPDATE_URL = 'https://github.com/kirito10010/baidu-performance/raw/main/lijin-baidu-performance.user.js';
     const RAW_VERSION_URL = 'https://raw.githubusercontent.com/kirito10010/baidu-performance/main/lijin-baidu-performance.user.js';
-    const CURRENT_VERSION = '1.0.2';
+    const CURRENT_VERSION = '1.0.3';
 
     function checkUpdate() {
         GM_xmlhttpRequest({
