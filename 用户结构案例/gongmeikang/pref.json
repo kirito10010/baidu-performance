@@ -1,0 +1,996 @@
+{
+    "code": 0,
+    "msg": "success",
+    "data": {
+        "columns": [
+            {
+                "label": "日期",
+                "attribute": "date_str"
+            },
+            {
+                "label": "生产项目",
+                "attribute": "project_name",
+                "value": []
+            },
+            {
+                "label": "工序",
+                "attribute": "work_process_name"
+            },
+            {
+                "label": "工序全称",
+                "attribute": "work_name"
+            },
+            {
+                "label": "额定效率",
+                "attribute": "eff"
+            },
+            {
+                "label": "实际工作量",
+                "attribute": "times"
+            },
+            {
+                "label": "实际用时(h)",
+                "attribute": "durations"
+            },
+            {
+                "label": "是否定额",
+                "attribute": "is_coefficient",
+                "value": []
+            },
+            {
+                "label": "绩效人天合计",
+                "attribute": "worker_day_eff"
+            }
+        ],
+        "data": {
+            "today": [],
+            "month": [
+                {
+                    "date_str": "2026-11-19",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "104.000",
+                    "durations": "8.1114",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.300"
+                },
+                {
+                    "date_str": "2026-11-18",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "98.000",
+                    "durations": "8.0789",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.225"
+                },
+                {
+                    "date_str": "2026-11-18",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "1.000",
+                    "durations": "0.0533",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.007"
+                },
+                {
+                    "date_str": "2026-11-17",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "94.000",
+                    "durations": "7.8514",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.175"
+                },
+                {
+                    "date_str": "2026-11-16",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "98.000",
+                    "durations": "7.7742",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.225"
+                },
+                {
+                    "date_str": "2026-11-14",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "118.000",
+                    "durations": "8.0794",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.475"
+                },
+                {
+                    "date_str": "2026-11-13",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "120.000",
+                    "durations": "8.5214",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.500"
+                },
+                {
+                    "date_str": "2026-11-13",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "51.000",
+                    "durations": "0.4347",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.054"
+                },
+                {
+                    "date_str": "2026-11-13",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "1.000",
+                    "durations": "0.0822",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.010"
+                },
+                {
+                    "date_str": "2026-11-12",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "79.000",
+                    "durations": "5.2247",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.988"
+                },
+                {
+                    "date_str": "2026-11-12",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "35.000",
+                    "durations": "0.2908",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.036"
+                },
+                {
+                    "date_str": "2026-11-12",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "67.000",
+                    "durations": "2.7889",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.670"
+                },
+                {
+                    "date_str": "2026-11-11",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "124.000",
+                    "durations": "9.8453",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.550"
+                },
+                {
+                    "date_str": "2026-11-10",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "165.000",
+                    "durations": "11.9725",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.063"
+                },
+                {
+                    "date_str": "2026-11-10",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "0.000",
+                    "durations": "0.0272",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.003"
+                },
+                {
+                    "date_str": "2026-11-09",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "194.000",
+                    "durations": "11.8208",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.425"
+                },
+                {
+                    "date_str": "2026-11-07",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "64.000",
+                    "durations": "4.1917",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.800"
+                },
+                {
+                    "date_str": "2026-11-07",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "84.000",
+                    "durations": "0.6744",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.084"
+                },
+                {
+                    "date_str": "2026-11-07",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "102.000",
+                    "durations": "3.0636",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.020"
+                },
+                {
+                    "date_str": "2026-11-06",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "140.000",
+                    "durations": "8.3022",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.750"
+                },
+                {
+                    "date_str": "2026-11-05",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "100.000",
+                    "durations": "6.8492",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.250"
+                },
+                {
+                    "date_str": "2026-11-05",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "42.000",
+                    "durations": "0.4739",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.059"
+                },
+                {
+                    "date_str": "2026-11-05",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "40.000",
+                    "durations": "1.2819",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.400"
+                },
+                {
+                    "date_str": "2026-11-04",
+                    "project_name": "道路属性-小路挖掘更新",
+                    "work_process_name": "其他",
+                    "work_name": "SD非生产投入（分产线）-其他",
+                    "eff": "0",
+                    "times": "0.000",
+                    "durations": "2.0000",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.250"
+                },
+                {
+                    "date_str": "2026-11-04",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "103.000",
+                    "durations": "6.1869",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.288"
+                },
+                {
+                    "date_str": "2026-11-03",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "108.000",
+                    "durations": "5.5394",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.350"
+                },
+                {
+                    "date_str": "2026-11-03",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "34.000",
+                    "durations": "0.5125",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.064"
+                },
+                {
+                    "date_str": "2026-11-03",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "34.000",
+                    "durations": "1.2606",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.340"
+                },
+                {
+                    "date_str": "2026-11-02",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "160.000",
+                    "durations": "8.4869",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.000"
+                },
+                {
+                    "date_str": "2026-10-31",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "92.000",
+                    "durations": "4.6053",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.150"
+                },
+                {
+                    "date_str": "2026-10-31",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "50.000",
+                    "durations": "0.4447",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.056"
+                },
+                {
+                    "date_str": "2026-10-31",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "61.000",
+                    "durations": "2.4911",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.610"
+                },
+                {
+                    "date_str": "2026-10-30",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "161.000",
+                    "durations": "7.5572",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.013"
+                },
+                {
+                    "date_str": "2026-10-28",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "171.000",
+                    "durations": "8.4775",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.138"
+                },
+                {
+                    "date_str": "2026-10-27",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "166.000",
+                    "durations": "7.6228",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.075"
+                },
+                {
+                    "date_str": "2026-10-26",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "165.000",
+                    "durations": "7.5383",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.063"
+                }
+            ],
+            "yesterday": [
+                {
+                    "date_str": "2026-11-19",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "104.000",
+                    "durations": "8.1114",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.300"
+                }
+            ],
+            "last_7_day": [
+                {
+                    "date_str": "2026-11-19",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "104.000",
+                    "durations": "8.1114",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.300"
+                },
+                {
+                    "date_str": "2026-11-18",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "98.000",
+                    "durations": "8.0789",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.225"
+                },
+                {
+                    "date_str": "2026-11-18",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "1.000",
+                    "durations": "0.0533",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.007"
+                },
+                {
+                    "date_str": "2026-11-17",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "94.000",
+                    "durations": "7.8514",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.175"
+                },
+                {
+                    "date_str": "2026-11-16",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "98.000",
+                    "durations": "7.7742",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.225"
+                },
+                {
+                    "date_str": "2026-11-14",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "118.000",
+                    "durations": "8.0794",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.475"
+                }
+            ],
+            "week": [
+                {
+                    "date_str": "2026-11-19",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "104.000",
+                    "durations": "8.1114",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.300"
+                }
+            ],
+            "last_week": [
+                {
+                    "date_str": "2026-11-18",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "98.000",
+                    "durations": "8.0789",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.225"
+                },
+                {
+                    "date_str": "2026-11-18",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "1.000",
+                    "durations": "0.0533",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.007"
+                },
+                {
+                    "date_str": "2026-11-17",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "94.000",
+                    "durations": "7.8514",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.175"
+                },
+                {
+                    "date_str": "2026-11-16",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "98.000",
+                    "durations": "7.7742",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.225"
+                },
+                {
+                    "date_str": "2026-11-14",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "118.000",
+                    "durations": "8.0794",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.475"
+                },
+                {
+                    "date_str": "2026-11-13",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "120.000",
+                    "durations": "8.5214",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.500"
+                },
+                {
+                    "date_str": "2026-11-13",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "51.000",
+                    "durations": "0.4347",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.054"
+                },
+                {
+                    "date_str": "2026-11-13",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "1.000",
+                    "durations": "0.0822",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.010"
+                },
+                {
+                    "date_str": "2026-11-12",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "79.000",
+                    "durations": "5.2247",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.988"
+                },
+                {
+                    "date_str": "2026-11-12",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "35.000",
+                    "durations": "0.2908",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.036"
+                },
+                {
+                    "date_str": "2026-11-12",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "67.000",
+                    "durations": "2.7889",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.670"
+                }
+            ],
+            "last_month": [
+                {
+                    "date_str": "2026-10-24",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "85.000",
+                    "durations": "6.2881",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.063"
+                },
+                {
+                    "date_str": "2026-10-23",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "152.000",
+                    "durations": "7.5831",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.900"
+                },
+                {
+                    "date_str": "2026-10-22",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "180.000",
+                    "durations": "8.6681",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.250"
+                },
+                {
+                    "date_str": "2026-10-21",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "177.000",
+                    "durations": "7.8614",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.213"
+                },
+                {
+                    "date_str": "2026-10-21",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "1.000",
+                    "durations": "0.0408",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.010"
+                },
+                {
+                    "date_str": "2026-10-20",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "64.000",
+                    "durations": "1.4889",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.186"
+                },
+                {
+                    "date_str": "2026-10-20",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "120.000",
+                    "durations": "4.6783",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.200"
+                },
+                {
+                    "date_str": "2026-10-19",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "153.000",
+                    "durations": "3.2119",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.401"
+                },
+                {
+                    "date_str": "2026-10-19",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "170.000",
+                    "durations": "5.8006",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.700"
+                },
+                {
+                    "date_str": "2026-10-17",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "1.000",
+                    "durations": "0.0517",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.013"
+                },
+                {
+                    "date_str": "2026-10-17",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "55.000",
+                    "durations": "0.9100",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.114"
+                },
+                {
+                    "date_str": "2026-10-17",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "214.000",
+                    "durations": "7.4861",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.140"
+                },
+                {
+                    "date_str": "2026-10-16",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "4.000",
+                    "durations": "0.1319",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.050"
+                },
+                {
+                    "date_str": "2026-10-16",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "189.000",
+                    "durations": "2.6878",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.336"
+                },
+                {
+                    "date_str": "2026-10-16",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "175.000",
+                    "durations": "5.4478",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.750"
+                },
+                {
+                    "date_str": "2026-10-15",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "192.000",
+                    "durations": "8.0544",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.400"
+                },
+                {
+                    "date_str": "2026-10-14",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "193.000",
+                    "durations": "8.3644",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.413"
+                },
+                {
+                    "date_str": "2026-10-13",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "191.000",
+                    "durations": "8.2314",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.388"
+                },
+                {
+                    "date_str": "2026-10-12",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "132.000",
+                    "durations": "8.5672",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.650"
+                },
+                {
+                    "date_str": "2026-10-10",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "132.000",
+                    "durations": "8.4625",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.650"
+                },
+                {
+                    "date_str": "2026-10-10",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "1.000",
+                    "durations": "0.0547",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.007"
+                },
+                {
+                    "date_str": "2026-10-09",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "121.000",
+                    "durations": "7.7244",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.513"
+                },
+                {
+                    "date_str": "2026-10-08",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "129.000",
+                    "durations": "8.3103",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.613"
+                },
+                {
+                    "date_str": "2026-09-30",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-SD:线上通行性标注-作业",
+                    "eff": "80",
+                    "times": "41.000",
+                    "durations": "2.0681",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.513"
+                },
+                {
+                    "date_str": "2026-09-30",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "38.000",
+                    "durations": "0.5044",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.063"
+                },
+                {
+                    "date_str": "2026-09-30",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "51.000",
+                    "durations": "3.2228",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.510"
+                },
+                {
+                    "date_str": "2026-09-29",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "89.000",
+                    "durations": "1.9853",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.248"
+                },
+                {
+                    "date_str": "2026-09-29",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "110.000",
+                    "durations": "5.4222",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.100"
+                },
+                {
+                    "date_str": "2026-09-28",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "返工质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "0",
+                    "times": "73.000",
+                    "durations": "0.7269",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.091"
+                },
+                {
+                    "date_str": "2026-09-28",
+                    "project_name": "数据标注-SD:线上通行性标注",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-SD:线上通行性标注-质检",
+                    "eff": "100",
+                    "times": "160.000",
+                    "durations": "7.1811",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.600"
+                }
+            ]
+        }
+    }
+}

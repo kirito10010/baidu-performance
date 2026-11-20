@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         四海绩效
 // @namespace    https://sihai.baidu.com/
-// @version      1.0.3
+// @version      1.1.0
 // @description  自动计算并显示本月和上月绩效
 // @author       lijin
-// @match        https://sihai.baidu.com/user-data-center
+// @match        https://sihai.baidu.com/user-data-center*
 // @grant        GM_xmlhttpRequest
 // @grant        GM_notification
 // @connect      sihai.baidu.com
@@ -18,6 +18,9 @@
 
 (function() {
     'use strict';
+
+    const PLUGIN_VERSION = '1.1.0';
+    console.log(`[四海绩效] v${PLUGIN_VERSION} 已启动，地址: ${location.href}`);
 
     function getCurrentCycle() {
         const today = new Date();
@@ -62,21 +65,43 @@
         return `${year}${month}${day}`;
     }
 
-    function formatDateStrDash(date) {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
-        return `${year}-${month}-${day}`;
+    // 单条记录的绩效人天（全精度，不做截断）：
+    //   定额工序（eff > 0，如 eff=1800 表示 1800 量/人天）→ 实际工作量 / 额定效率
+    //   无定额工序（eff = 0）→ 实际用时 / 8
+    // 先全精度累加，最后统一保留 5 位小数（四舍五入）后再显示/上报
+    function calcRecordValue(item) {
+        const eff = parseFloat(item.eff) || 0;
+        const durations = parseFloat(item.durations) || 0;
+        const times = parseFloat(item.times) || 0;
+        return eff > 0 ? times / eff : durations / 8;
     }
 
-    function parseSignHours(signHours) {
-        if (!signHours) return 0;
-        const hourMatch = signHours.match(/(\d+)小时/);
-        const minuteMatch = signHours.match(/(\d+)分/);
-        let hours = 0;
-        if (hourMatch) hours += parseFloat(hourMatch[1]);
-        if (minuteMatch) hours += parseFloat(minuteMatch[1]) / 60;
-        return hours;
+    // 班内时间：上午 9:00-12:00、下午 13:00-18:00，合计 8 小时。
+    // 只有落在班内时段的时间算有效工时，早到晚走都不额外计入
+    const WORK_SEGMENTS = [[9 * 60, 12 * 60], [13 * 60, 18 * 60]];
+    const WORK_MINUTES_PER_DAY = 8 * 60;
+
+    function toMinutes(dateTimeStr) {
+        if (!dateTimeStr) return null;
+        const clock = String(dateTimeStr).trim().split(' ')[1];
+        if (!clock) return null;
+        // 平台按分钟计（不记秒）：09:12:16 按 09:12 算
+        const [h, m] = clock.split(':').map(Number);
+        return h * 60 + m;
+    }
+
+    // 计算签到~签退落在班内时段内的有效分钟数；缺卡或时间异常返回 null
+    function workMinutesOf(signIn, signOut) {
+        const start = toMinutes(signIn);
+        const end = toMinutes(signOut);
+        if (start === null || end === null || end <= start) return null;
+        let total = 0;
+        WORK_SEGMENTS.forEach(segment => {
+            const s = Math.max(start, segment[0]);
+            const e = Math.min(end, segment[1]);
+            if (e > s) total += e - s;
+        });
+        return total;
     }
 
     function fetchCheckData() {
@@ -155,99 +180,96 @@
     }
 
     function calculatePerformance(checkData, prefData, summaryData, signData) {
-        const prefMonthArray = prefData.data.data?.month || [];
-        let prefSum = 0;
-        prefMonthArray.forEach(item => {
-            const eff = item.eff || "0";
-            const durations = parseFloat(item.durations) || 0;
-            const times = parseFloat(item.times) || 0;
-            let value = 0;
-            if (eff === "0") {
-                value = durations / 8;
-            } else {
-                const effValue = parseFloat(eff) || 0;
-                if (effValue !== 0) {
-                    value = times / effValue;
-                }
-            }
-            prefSum += value;
-        });
+        const prefMonthArray = prefData.data?.data?.month || [];
+        if (prefMonthArray.length === 0) {
+            console.log('本月暂无生产明细，本月绩效按 0 显示');
+            return 0;
+        }
+        const prefSumRaw = prefMonthArray.reduce((sum, item) => sum + calcRecordValue(item), 0);
+        // 后台"绩效人天合计"是把这个和向上取整到 3 位小数：
+        //   本月 35.50906 → 35.510（后台表格显示 35.510）
+        //   上月 32.98744 → 32.988，减 18.000 = 14.988（与后台"额外结算 14.988"一致）
+        const prefSum = Math.ceil(Number((prefSumRaw * 1000).toFixed(6))) / 1000;
 
-        let signCompleteCount = 0;
+
+        // 生产明细通常比签到晚一天更新（报告审批中），应出勤只统计到"最后一条生产记录的日期"，
+        // 否则最后一天有签到但还没产出，会白扣 1 天
+        const lastPrefDay = prefMonthArray.reduce((max, item) => {
+            const day = Number(String(item.date_str).replace(/-/g, ''));
+            return day > max ? day : max;
+        }, 0);
+
+        // 应出勤按当天"班内有效工时"折算（上限 1 天）：
+        //   班内时段 9:00-12:00 + 13:00-18:00 = 8 小时，早到/晚走不额外计入；
+        //   迟到/早退 → 扣 有效工时/8（如 9:12 到、18:00 后走，有效 468 分钟 → 0.975 天）；
+        //   整日未打卡 → 排班工作日（statusType=3）扣 1 天，休息日（statusType=2）不扣；
+        //   缺卡或时间异常（只签到没签退、跨天班次等）→ 按 1 天扣，避免数据缺失时白送绩效。
+        let attendanceTotal = 0;
+        let absentDays = 0;
+        const pendingDays = [];
+        const todayStr = formatDateStr(new Date());
         if (signData.data) {
             signData.data.forEach(item => {
-                if (item.sign_in_time && item.sign_out_time) {
-                    const hours = parseSignHours(item.sign_hours);
-                    if (hours > 8) {
-                        signCompleteCount += 1;
-                    } else if (hours > 5) {
-                        signCompleteCount += 0.5;
-                    } else if (hours > 3) {
-                        signCompleteCount += 0.375;
-                    } else if (hours > 2) {
-                        signCompleteCount += 0.25;
-                    } else if (hours > 1) {
-                        signCompleteCount += 0.125;
+                // 今天还没下班，数据不完整，不参与计算
+                if (String(item.date) >= todayStr) return;
+
+                const day = String(item.date);
+                // 生产数据还没更新到的日期（报告审批未完成），先不扣，等有数据后自然对齐
+                if (lastPrefDay && item.date > lastPrefDay) {
+                    if (item.sign_in_time || item.sign_out_time) {
+                        pendingDays.push(`${day.slice(0, 4)}-${day.slice(4, 6)}-${day.slice(6)}`);
                     }
+                    return;
+                }
+
+                if (!item.sign_in_time && !item.sign_out_time) {
+                    if (item.statusType === 3) {
+                        absentDays += 1;
+                        attendanceTotal += 1;
+                    }
+                    return;
+                }
+
+                const workMinutes = workMinutesOf(item.sign_in_time, item.sign_out_time);
+                if (workMinutes === null || workMinutes <= 0) {
+                    attendanceTotal += 1;
+                } else {
+                    attendanceTotal += Math.min(1, workMinutes / WORK_MINUTES_PER_DAY);
                 }
             });
         }
 
-        const firstDateStr = prefMonthArray.length > 0 ? prefMonthArray[0].date_str : null;
-        let signBonus = 0;
-        if (firstDateStr && signData.data) {
-            signData.data.forEach(item => {
-                const signDateStr = formatDateStrDash(new Date(item.sign_in_time));
-                if (signDateStr > firstDateStr) {
-                    if (item.sign_in_time && item.sign_out_time) {
-                        signBonus++;
-                    }
-                }
-            });
-        }
-
-        const result = prefSum - signCompleteCount + signBonus;
+        const result = prefSum - attendanceTotal;
         console.log('========== 本月绩效计算 ==========');
-        console.log(`prefSum = ${prefSum.toFixed(5)} (${prefMonthArray.length}条记录)`);
-        console.log(`signCompleteCount = ${signCompleteCount.toFixed(5)} (按sign_hours折算后的完整签到数)`);
-        console.log(`signBonus = ${signBonus} (pref第一条日期: ${firstDateStr} 之后的完整签到数)`);
-        console.log(`本月绩效 = ${prefSum.toFixed(5)} - ${signCompleteCount.toFixed(5)} + ${signBonus} = ${result.toFixed(5)}`);
+        console.log(`prefSum = ${prefSum.toFixed(5)} (${prefMonthArray.length}条明细)`);
+        console.log(`应出勤 = ${attendanceTotal.toFixed(5)}天 (整日未打卡 ${absentDays}天；迟到/早退按班内有效工时折算)`);
+        if (pendingDays.length > 0) {
+            console.log(`已跳过（有打卡但生产明细未到，通常是报告待审批）: ${pendingDays.join(', ')}`);
+        }
+        console.log(`本月绩效 = ${prefSum.toFixed(5)} - ${attendanceTotal.toFixed(5)} = ${result.toFixed(5)}`);
         console.log('==================================');
 
         return result;
     }
 
     function calculateLastMonthPerformance(prefData, summaryData) {
-        const lastMonthArray = prefData.data.data?.last_month || [];
-        let lastMonthSum = 0;
-        lastMonthArray.forEach(item => {
-            const eff = item.eff || "0";
-            const durations = parseFloat(item.durations) || 0;
-            const times = parseFloat(item.times) || 0;
-            let value = 0;
-            if (eff === "0") {
-                value = durations / 8;
-            } else {
-                const effValue = parseFloat(eff) || 0;
-                if (effValue !== 0) {
-                    value = times / effValue;
-                }
-            }
-            lastMonthSum += value;
-        });
+        const lastMonthArray = prefData.data?.data?.last_month || [];
+        const lastMonthSumRaw = lastMonthArray.reduce((sum, item) => sum + calcRecordValue(item), 0);
+        // 与本月一致：绩效人天合计先向上取整到 3 位小数，再减结算
+        const lastMonthSum = Math.ceil(Number((lastMonthSumRaw * 1000).toFixed(6))) / 1000;
 
-        const summaryRecords = summaryData.data.data || [];
-        let summarySum = 0;
-        if (summaryRecords.length > 0) {
-            const record = summaryRecords[0];
-            summarySum += parseFloat(record.supplier_standard_perf_day) || 0;
-            summarySum += parseFloat(record.supplier_standard_perf_over_day) || 0;
-        }
+        // 一个人一个月可能有多条结算记录（多个生产项目），必须全部累加；
+        // 页面上"绩效人天"的合计值就是各行之和
+        const summaryRecords = summaryData.data?.data || [];
+        const summarySum = summaryRecords.reduce((sum, record) => {
+            return sum + (parseFloat(record.supplier_standard_perf_day) || 0)
+                       + (parseFloat(record.supplier_standard_perf_over_day) || 0);
+        }, 0);
 
         const result = lastMonthSum - summarySum;
         console.log('========== 上月绩效计算 ==========');
-        console.log(`lastMonthSum = ${lastMonthSum.toFixed(5)} (${lastMonthArray.length}条记录)`);
-        console.log(`summarySum = ${summarySum.toFixed(5)}`);
+        console.log(`lastMonthSum = ${lastMonthSum.toFixed(5)} (${lastMonthArray.length}条明细)`);
+        console.log(`summarySum = ${summarySum.toFixed(5)} (${summaryRecords.length}条结算记录)`);
         console.log(`上月绩效 = ${lastMonthSum.toFixed(5)} - ${summarySum.toFixed(5)} = ${result.toFixed(5)}`);
         console.log('==================================');
 
@@ -257,6 +279,9 @@
     let floatWindow = null;
 
     function createFloatWindow(monthPerformance, lastMonthPerformance, monthRange, lastMonthRange) {
+        const existing = document.getElementById('performance-float-window');
+        if (existing) existing.remove();
+
         floatWindow = document.createElement('div');
         floatWindow.id = 'performance-float-window';
         floatWindow.style.cssText = `
@@ -438,7 +463,7 @@
 
     const UPDATE_URL = 'https://github.com/kirito10010/baidu-performance/raw/main/lijin-baidu-performance.user.js';
     const RAW_VERSION_URL = 'https://raw.githubusercontent.com/kirito10010/baidu-performance/main/lijin-baidu-performance.user.js';
-    const CURRENT_VERSION = '1.0.3';
+    const CURRENT_VERSION = PLUGIN_VERSION;
 
     function checkUpdate() {
         GM_xmlhttpRequest({
@@ -496,15 +521,19 @@
                 fetchSignData(cycle.startDateStr, cycle.endDateStr)
             ]);
 
+            if (prefData.code !== 0 || signData.code !== 0) {
+                throw new Error(`接口返回异常 pref.code=${prefData.code} sign.code=${signData.code} ${prefData.msg || ''} ${signData.msg || ''}`);
+            }
+
             const monthPerformance = calculatePerformance(checkData, prefData, summaryData, signData);
             const lastMonthPerformance = calculateLastMonthPerformance(prefData, lastMonthSummaryData);
 
-            const monthArray = prefData.data.data?.month || [];
+            const monthArray = prefData.data?.data?.month || [];
             const monthStartDate = monthArray.length > 0 ? monthArray[monthArray.length - 1].date_str : '';
             const monthEndDate = monthArray.length > 0 ? monthArray[0].date_str : '';
             const monthRange = monthStartDate && monthEndDate ? `${monthStartDate}——${monthEndDate}` : '';
 
-            const lastMonthArray = prefData.data.data?.last_month || [];
+            const lastMonthArray = prefData.data?.data?.last_month || [];
             const lastMonthStartDate = lastMonthArray.length > 0 ? lastMonthArray[lastMonthArray.length - 1].date_str : '';
             const lastMonthEndDate = lastMonthArray.length > 0 ? lastMonthArray[0].date_str : '';
             const lastMonthRange = lastMonthStartDate && lastMonthEndDate ? `${lastMonthStartDate}——${lastMonthEndDate}` : '';
@@ -523,9 +552,32 @@
                 lastMonthRange: lastMonthRange
             });
         } catch (error) {
-            console.error('绩效计算插件出错:', error);
+            console.error('[四海绩效] 计算失败:', error);
+            // 出错时给出可见提示，避免"页面什么都不出现"却查不到原因
+            try {
+                GM_notification({
+                    title: `四海绩效 v${PLUGIN_VERSION} 计算失败`,
+                    text: String((error && error.message) || error),
+                    timeout: 8000
+                });
+            } catch (e) {
+                // GM_notification 不可用时忽略
+            }
         }
     }
 
-    run();
+    // 页面是 Vue 单页应用，站内跳转不会重新加载脚本，这里监听地址变化后补跑一次
+    let lastRunUrl = '';
+
+    function runIfNeeded() {
+        if (location.pathname.indexOf('/user-data-center') !== 0) return;
+        if (location.href === lastRunUrl) return;
+        lastRunUrl = location.href;
+        run();
+    }
+
+    runIfNeeded();
+    window.addEventListener('popstate', runIfNeeded);
+    window.addEventListener('hashchange', runIfNeeded);
+    setInterval(runIfNeeded, 1000);
 })();

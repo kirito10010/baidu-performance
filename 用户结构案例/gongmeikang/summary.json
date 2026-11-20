@@ -1,0 +1,113 @@
+{
+    "code": 0,
+    "msg": "success",
+    "data": {
+        "total": 2,
+        "columns": [
+            {
+                "header": "月份",
+                "attribute": "month"
+            },
+            {
+                "header": "四海姓名",
+                "attribute": "name"
+            },
+            {
+                "header": "人员类型(社招/实习)",
+                "attribute": "worker_type"
+            },
+            {
+                "header": "人员角色",
+                "attribute": "position"
+            },
+            {
+                "header": "部门",
+                "attribute": "dept_name"
+            },
+            {
+                "header": "考勤项目",
+                "attribute": "project_name"
+            },
+            {
+                "header": "供应商",
+                "attribute": "company_name"
+            },
+            {
+                "header": "额定结算",
+                "attribute": "supplier_standard_perf_day"
+            },
+            {
+                "header": "加班结算",
+                "attribute": "supplier_standard_perf_over_day"
+            },
+            {
+                "header": "法定节假日",
+                "attribute": "supplier_holiday_over_day"
+            },
+            {
+                "header": "节假日调休",
+                "attribute": "supplier_change_holiday_over_day"
+            },
+            {
+                "header": "额外结算",
+                "attribute": "suppiler_ext_worker_day"
+            },
+            {
+                "header": "入职日期",
+                "attribute": "onboard_time"
+            },
+            {
+                "header": "离职日期",
+                "attribute": "resign_time"
+            },
+            {
+                "header": "备注",
+                "attribute": "backup"
+            }
+        ],
+        "data": [
+            {
+                "month": 202611,
+                "name": "巩美康",
+                "worker_type": "社招",
+                "position": "高级驻场作业员（旧标准）",
+                "dept_name": [
+                    "智图数据生产业务部"
+                ],
+                "project_name": "数据引擎-道路标注",
+                "company_name": "众测-泰安",
+                "supplier_standard_perf_day": "5.000",
+                "supplier_standard_perf_over_day": "0.000",
+                "supplier_holiday_over_day": "0.000",
+                "supplier_change_holiday_over_day": "0.000",
+                "suppiler_ext_worker_day": "-",
+                "onboard_time": "2024-06-11",
+                "resign_time": "",
+                "backup": "",
+                "md5_key": null,
+                "approval_id": null
+            },
+            {
+                "month": 202611,
+                "name": "巩美康",
+                "worker_type": "社招",
+                "position": "高级驻场作业员（旧标准）",
+                "dept_name": [
+                    "智图数据生产业务部"
+                ],
+                "project_name": "数据引擎-小路标注",
+                "company_name": "众测-泰安",
+                "supplier_standard_perf_day": "15.000",
+                "supplier_standard_perf_over_day": "2.000",
+                "supplier_holiday_over_day": "0.000",
+                "supplier_change_holiday_over_day": "0.000",
+                "suppiler_ext_worker_day": "-",
+                "onboard_time": "2024-06-11",
+                "resign_time": "",
+                "backup": "",
+                "md5_key": null,
+                "approval_id": null
+            }
+        ]
+    }
+}

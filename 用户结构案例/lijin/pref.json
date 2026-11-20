@@ -1,0 +1,675 @@
+{
+    "code": 0,
+    "msg": "success",
+    "data": {
+        "columns": [
+            {
+                "label": "日期",
+                "attribute": "date_str"
+            },
+            {
+                "label": "生产项目",
+                "attribute": "project_name",
+                "value": []
+            },
+            {
+                "label": "工序",
+                "attribute": "work_process_name"
+            },
+            {
+                "label": "工序全称",
+                "attribute": "work_name"
+            },
+            {
+                "label": "额定效率",
+                "attribute": "eff"
+            },
+            {
+                "label": "实际工作量",
+                "attribute": "times"
+            },
+            {
+                "label": "实际用时(h)",
+                "attribute": "durations"
+            },
+            {
+                "label": "是否定额",
+                "attribute": "is_coefficient",
+                "value": []
+            },
+            {
+                "label": "绩效人天合计",
+                "attribute": "worker_day_eff"
+            }
+        ],
+        "data": {
+            "today": [],
+            "month": [
+                {
+                    "date_str": "2026-11-18",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "1700.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.944"
+                },
+                {
+                    "date_str": "2026-11-17",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "1700.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.944"
+                },
+                {
+                    "date_str": "2026-11-16",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "2000.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.111"
+                },
+                {
+                    "date_str": "2026-11-14",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "2256.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.253"
+                },
+                {
+                    "date_str": "2026-11-13",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "2616.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.453"
+                },
+                {
+                    "date_str": "2026-11-12",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "3514.000",
+                    "durations": "7.7800",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.952"
+                },
+                {
+                    "date_str": "2026-11-11",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "2000.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.111"
+                },
+                {
+                    "date_str": "2026-11-10",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "2200.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.222"
+                },
+                {
+                    "date_str": "2026-11-09",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "3548.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.971"
+                },
+                {
+                    "date_str": "2026-11-07",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "3500.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.944"
+                },
+                {
+                    "date_str": "2026-11-06",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "2990.000",
+                    "durations": "6.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.661"
+                },
+                {
+                    "date_str": "2026-11-06",
+                    "project_name": "数据标注-非定额数据标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-非定额数据标注-作业",
+                    "eff": "0",
+                    "times": "50.000",
+                    "durations": "2.0000",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.250"
+                },
+                {
+                    "date_str": "2026-11-05",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "3500.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.944"
+                },
+                {
+                    "date_str": "2026-11-04",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "3383.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.879"
+                },
+                {
+                    "date_str": "2026-11-03",
+                    "project_name": "数据标注-通用-标注定额生产-易",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-易-作业",
+                    "eff": "2000",
+                    "times": "4002.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.001"
+                },
+                {
+                    "date_str": "2026-11-02",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "3500.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.944"
+                },
+                {
+                    "date_str": "2026-10-31",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-中-作业",
+                    "eff": "1000",
+                    "times": "1200.000",
+                    "durations": "4.5000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.200"
+                },
+                {
+                    "date_str": "2026-10-31",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "1300.000",
+                    "durations": "3.5000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.722"
+                },
+                {
+                    "date_str": "2026-10-30",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-中-作业",
+                    "eff": "1000",
+                    "times": "2000.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.000"
+                },
+                {
+                    "date_str": "2026-10-29",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-中-作业",
+                    "eff": "1000",
+                    "times": "2000.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.000"
+                },
+                {
+                    "date_str": "2026-10-28",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "3575.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.986"
+                },
+                {
+                    "date_str": "2026-10-27",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-中-作业",
+                    "eff": "1000",
+                    "times": "1876.000",
+                    "durations": "7.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.876"
+                },
+                {
+                    "date_str": "2026-10-27",
+                    "project_name": "数据标注-通用-标注定额生产-易",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-易-作业",
+                    "eff": "2000",
+                    "times": "273.000",
+                    "durations": "1.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.137"
+                },
+                {
+                    "date_str": "2026-10-26",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-中-作业",
+                    "eff": "1000",
+                    "times": "2000.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.000"
+                }
+            ],
+            "yesterday": [],
+            "last_7_day": [
+                {
+                    "date_str": "2026-11-18",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "1700.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.944"
+                },
+                {
+                    "date_str": "2026-11-17",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "1700.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.944"
+                },
+                {
+                    "date_str": "2026-11-16",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "2000.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.111"
+                },
+                {
+                    "date_str": "2026-11-14",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "2256.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.253"
+                }
+            ],
+            "week": [],
+            "last_week": [
+                {
+                    "date_str": "2026-11-18",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "1700.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.944"
+                },
+                {
+                    "date_str": "2026-11-17",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "1700.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.944"
+                },
+                {
+                    "date_str": "2026-11-16",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "2000.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.111"
+                },
+                {
+                    "date_str": "2026-11-14",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "2256.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.253"
+                },
+                {
+                    "date_str": "2026-11-13",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "2616.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.453"
+                },
+                {
+                    "date_str": "2026-11-12",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "3514.000",
+                    "durations": "7.7800",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.952"
+                }
+            ],
+            "last_month": [
+                {
+                    "date_str": "2026-10-24",
+                    "project_name": "数据标注-非定额数据标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-非定额数据标注-作业",
+                    "eff": "0",
+                    "times": "107.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "1.000"
+                },
+                {
+                    "date_str": "2026-10-23",
+                    "project_name": "数据标注-非定额数据标注",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-非定额数据标注-作业",
+                    "eff": "0",
+                    "times": "63.000",
+                    "durations": "7.9000",
+                    "is_coefficient": "无定额",
+                    "worker_day_eff": "0.988"
+                },
+                {
+                    "date_str": "2026-10-22",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "2496.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.387"
+                },
+                {
+                    "date_str": "2026-10-21",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "2300.000",
+                    "durations": "6.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.278"
+                },
+                {
+                    "date_str": "2026-10-21",
+                    "project_name": "数据标注-通用-标注定额生产-易",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-易-作业",
+                    "eff": "2000",
+                    "times": "900.000",
+                    "durations": "2.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.450"
+                },
+                {
+                    "date_str": "2026-10-20",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "2643.000",
+                    "durations": "6.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.468"
+                },
+                {
+                    "date_str": "2026-10-20",
+                    "project_name": "数据标注-通用-标注定额生产-易",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-易-作业",
+                    "eff": "2000",
+                    "times": "1037.000",
+                    "durations": "2.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.519"
+                },
+                {
+                    "date_str": "2026-10-19",
+                    "project_name": "数据标注-通用-标注定额生产-易",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-易-作业",
+                    "eff": "2000",
+                    "times": "4000.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.000"
+                },
+                {
+                    "date_str": "2026-10-17",
+                    "project_name": "数据标注-通用-标注定额生产-易",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-易-作业",
+                    "eff": "2000",
+                    "times": "4000.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.000"
+                },
+                {
+                    "date_str": "2026-10-16",
+                    "project_name": "数据标注-通用-标注定额生产-易",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-易-作业",
+                    "eff": "2000",
+                    "times": "4000.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.000"
+                },
+                {
+                    "date_str": "2026-10-15",
+                    "project_name": "数据标注-通用-标注定额生产-易",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-易-作业",
+                    "eff": "2000",
+                    "times": "4000.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.000"
+                },
+                {
+                    "date_str": "2026-10-14",
+                    "project_name": "数据标注-通用-标注定额生产-易",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-易-作业",
+                    "eff": "2000",
+                    "times": "4000.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "2.000"
+                },
+                {
+                    "date_str": "2026-10-13",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "1400.000",
+                    "durations": "3.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.778"
+                },
+                {
+                    "date_str": "2026-10-13",
+                    "project_name": "数据标注-通用-标注定额生产-易",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-易-作业",
+                    "eff": "2000",
+                    "times": "2600.000",
+                    "durations": "5.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.300"
+                },
+                {
+                    "date_str": "2026-10-12",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "2600.000",
+                    "durations": "5.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.444"
+                },
+                {
+                    "date_str": "2026-10-12",
+                    "project_name": "数据标注-通用-标注定额生产-易",
+                    "work_process_name": "作业",
+                    "work_name": "数据标注-通用-标注定额生产-易-作业",
+                    "eff": "2000",
+                    "times": "1054.000",
+                    "durations": "3.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "0.527"
+                },
+                {
+                    "date_str": "2026-10-10",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "3576.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.987"
+                },
+                {
+                    "date_str": "2026-10-09",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "3557.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.976"
+                },
+                {
+                    "date_str": "2026-10-08",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "3517.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.954"
+                },
+                {
+                    "date_str": "2026-09-30",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "3500.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.944"
+                },
+                {
+                    "date_str": "2026-09-29",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "3580.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.989"
+                },
+                {
+                    "date_str": "2026-09-28",
+                    "project_name": "数据标注-通用-标注定额生产-中",
+                    "work_process_name": "质检",
+                    "work_name": "数据标注-通用-标注定额生产-中-质检",
+                    "eff": "1800",
+                    "times": "3599.000",
+                    "durations": "8.0000",
+                    "is_coefficient": "定额",
+                    "worker_day_eff": "1.999"
+                }
+            ]
+        }
+    }
+}
