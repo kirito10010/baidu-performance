@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         四海绩效
 // @namespace    https://sihai.baidu.com/
-// @version      1.3.0
+// @version      1.3.1
 // @description  自动计算并显示本月和上月绩效
 // @author       lijin
 // @match        https://sihai.baidu.com/user-data-center*
@@ -19,7 +19,7 @@
 (function() {
     'use strict';
 
-    const PLUGIN_VERSION = '1.3.0';
+    const PLUGIN_VERSION = '1.3.1';
     console.log(`[四海绩效] v${PLUGIN_VERSION} 已启动，地址: ${location.href}`);
 
     function getCurrentCycle() {
@@ -624,17 +624,8 @@
     const UPDATE_URL = 'https://github.com/kirito10010/baidu-performance/raw/main/lijin-baidu-performance.user.js';
     const RAW_VERSION_URL = 'https://raw.githubusercontent.com/kirito10010/baidu-performance/main/lijin-baidu-performance.user.js';
     const CURRENT_VERSION = PLUGIN_VERSION;
-    // 更新检查要下载整个脚本（几十 KB），每次打开页面都查一遍没必要，4 小时内只查一次
-    const UPDATE_CHECK_INTERVAL = 4 * 60 * 60 * 1000;
 
     function checkUpdate() {
-        try {
-            const lastChecked = Number(localStorage.getItem('sx_perf_update_checked') || 0);
-            if (lastChecked && Date.now() - lastChecked < UPDATE_CHECK_INTERVAL) return;
-            localStorage.setItem('sx_perf_update_checked', String(Date.now()));
-        } catch (e) {
-            // localStorage 不可用时每次都查
-        }
         GM_xmlhttpRequest({
             method: 'GET',
             url: RAW_VERSION_URL,
